@@ -1,0 +1,217 @@
+/* Base: design tokens, reset, typography, buttons and form fields. */
+
+:root {
+  --ink: #0a0c12;
+  --ink2: #141824;
+  --paper: #f6f7f9;
+  --blue: #0a84ff;
+  --deep: #0040e0;
+  --ok: #19b37e;
+  --bad: #e5484d;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  font:
+    400 16px/1.55 "Hanken Grotesk",
+    system-ui,
+    sans-serif;
+  background: var(--ink);
+  color: #fff;
+}
+
+h1,
+h2,
+h3,
+.d {
+  font-family: Unbounded, "Arial Black", sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    700 20px Unbounded,
+    sans-serif;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+.pill {
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 22px;
+  font-weight: 600;
+  background: #fff;
+  color: var(--ink);
+}
+
+.pill.g {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #ffffff40;
+}
+
+.hl {
+  filter: drop-shadow(0 0 44px #0a84ff99);
+  margin-bottom: 26px;
+  line-height: 0;
+}
+
+.dith {
+  height: 36px;
+  background:
+    linear-gradient(90deg, transparent 0 50%, var(--paper) 50%) 0 0/12px 12px,
+    linear-gradient(var(--paper), var(--paper));
+}
+
+.mq {
+  position: relative;
+  z-index: 1;
+  padding: 34px 0;
+  border-top: 1px solid #ffffff1c;
+  border-bottom: 1px solid #ffffff1c;
+  background: rgba(10, 12, 18, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.mq small {
+  display: block;
+  text-align: center;
+  color: #7c879f;
+  margin-bottom: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.mt {
+  display: flex;
+  width: max-content;
+  animation: mq 36s linear infinite;
+}
+
+.mq:hover .mt {
+  animation-play-state: paused;
+}
+
+.mi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 38px;
+  white-space: nowrap;
+}
+
+.mi i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font:
+    700 13px Unbounded,
+    sans-serif;
+  font-style: normal;
+  color: #fff;
+}
+
+.mi b {
+  font: 600 18px "Hanken Grotesk";
+}
+
+.mi span {
+  color: #7c879f;
+  font-size: 14px;
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt {
+    animation: none;
+  }
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: #667089;
+  margin-top: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #8890a5;
+  padding: 9px 0;
+}
+
+.btn {
+  width: 100%;
+  margin-top: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--deep);
+  color: #fff;
+  padding: 13px;
+  font-weight: 600;
+}
+
+.err {
+  color: var(--bad);
+  margin: 10px 0 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+body.mem {
+  background: var(--paper);
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}

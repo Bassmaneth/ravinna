@@ -1,0 +1,66 @@
+/* Wallet picker popup. */
+
+.wl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 10px;
+  border: 1px solid #ffffff1f;
+  border-radius: 12px;
+  background: #ffffff08;
+  color: #fff;
+  font:
+    600 16px "Hanken Grotesk",
+    sans-serif;
+  text-align: left;
+}
+
+.wl:hover {
+  background: #ffffff16;
+}
+
+.wl i {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font:
+    700 15px Unbounded,
+    sans-serif;
+  font-style: normal;
+  color: #0a0c12;
+}
+
+.wl span {
+  flex: 1;
+}
+
+.wl img {
+  border-radius: 10px;
+  flex: none;
+}
+
+.wl em.det {
+  color: var(--ok);
+  opacity: 1;
+  font-weight: 600;
+}
+
+.lgs {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0 4px;
+}
+
+.lgs img {
+  border-radius: 9px;
+}
+
+.wl em {
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0.6;
+}

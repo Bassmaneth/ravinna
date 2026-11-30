@@ -1,0 +1,67 @@
+/* Sign-up and sign-in screen. */
+
+.auth {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.au {
+  width: 100%;
+  max-width: 420px;
+}
+
+.au h1 {
+  font-size: 28px;
+  margin: 24px 0 6px;
+}
+
+.au .m {
+  color: #667089;
+  margin: 0 0 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #0a0c1220;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 0;
+  color: #667089;
+  margin-bottom: -1px;
+}
+
+.tabs .on {
+  color: var(--ink);
+  border-color: var(--deep);
+}
+
+.hint {
+  min-height: 20px;
+  font-size: 13px;
+  margin-top: 4px;
+  color: #667089;
+}
+
+.hint.ok2 {
+  color: var(--ok);
+}
+
+.hint.bad {
+  color: var(--bad);
+}
+
+@media (max-width: 600px) {
+  .au h1 {
+    font-size: 24px;
+  }
+}
