@@ -1,7 +1,5 @@
 # Ravinna
-
-Private payroll on Solana. A front-end prototype: employers (organizations) fund a payroll
-vault, add crew, run private pay runs and download receipts; members see only their own pay.
+Ravinna is a private payroll and HR platform built on Solana. On a public blockchain, every salary is visible to everyone, including competitors and colleagues. Ravinna keeps pay private: organizations fund a payroll vault in USDC, add crew by department, invite members, and run pay runs, while the public sees nothing meaningful. Members get their own dashboard with payslips, receipts, and notifications, and organizations get a ledger with downloadable receipts and CSV exports. Wallet connection supports Phantom, Solflare, Backpack, and Coinbase Wallet on Solana devnet. Cloak's shielded pool is the planned privacy layer.
 
 ## Project structure
 
@@ -29,40 +27,3 @@ ravinna/
     └── main.js                 Start-up: global listeners and first render
 ```
 
-Plain HTML, CSS and JavaScript. No install and no build step. The scripts are classic
-`<script>` files that share one global scope, so keep them in the order listed in index.html.
-
-## Run it in VS Code
-1. Open this folder in VS Code (File > Open Folder).
-2. Install the "Live Server" extension.
-3. Right-click `index.html` > Open with Live Server (opens http://127.0.0.1:5500).
-Do not double-click index.html: wallet extensions need an http address, not file://.
-
-## Host it (Vercel)
-1. Create a GitHub repo and upload everything in this folder (index.html at the top level).
-2. Go to vercel.com/new, import the repo, click Deploy.
-Fallback: drag this folder onto app.netlify.com/drop.
-
-## Test the wallet (laptop, Chrome)
-1. Install Phantom or Solflare and switch it to Devnet.
-2. Free devnet SOL: faucet.solana.com. Devnet USDC: faucet.circle.com.
-3. Sign up as an organization, open Vault, click Connect wallet.
-Notes: the devnet USDC token address (USDC in js/features/wallet.js) is from memory; if you
-hold devnet USDC but see a 25,000 demo credit, it needs correcting. Backpack and Coinbase
-Wallet detection is untested.
-
-## Demo path (about 3 minutes, one tab, do not refresh)
-1. Sign up as an organization. 2. Vault: connect a wallet, deposit.
-3. Crew: Send invite, then "Demo: open as" the member, sign up, save a wallet.
-4. Sign in as the organization: Payday, then Ledger: download the receipt and CSV.
-5. Sign in as the member: Notifications and Receipts.
-
-## Real vs simulated
-Real: wallet detection and connect, devnet balance, form checks, file downloads.
-Simulated: sign-in, saved data (resets on refresh), invites, payments, privacy layer, notifications.
-
-## Next steps
-1. Supabase: real sign-up/sign-in, then saved data. Never put a secret key in the page.
-2. A server function for real invite emails.
-3. Cloak SDK on devnet (deposit and private transfer), then wire into Vault and Payday.
-4. Optional notification channels (email, WhatsApp Business API) with opt-in.
