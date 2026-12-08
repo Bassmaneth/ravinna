@@ -1,0 +1,64 @@
+/* Button hover: the label rolls up and a copy rolls in, and the colour shifts to the brand blue.
+   Used on the landing page buttons, the mobile menu button and the sign-in button. */
+
+.roll {
+  display: inline-block;
+  height: 1.55em;
+  line-height: 1.55;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.roll > span::after {
+  content: attr(data-t);
+  display: block;
+}
+
+.pill,
+.btn,
+.mm .cta {
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.2s;
+}
+
+@media (hover: hover) {
+  button:hover > .roll > span {
+    transform: translateY(-50%);
+  }
+
+  /* Primary buttons turn brand blue */
+  body.land .pill:hover,
+  body.land .mm .cta:hover,
+  .btn:hover {
+    background: #0b6bff;
+    color: #fff;
+    box-shadow: 0 10px 28px -10px #0a84ffcc;
+    transform: translateY(-1px);
+  }
+
+  /* Secondary buttons get a blue outline and tint */
+  body.land .pill.g:hover {
+    background: rgba(10, 132, 255, 0.14);
+    border-color: #0a84ff;
+    color: #5eadff;
+    box-shadow: none;
+  }
+  html[data-theme='light'] body.land .pill.g:hover {
+    color: #0040e0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll > span,
+  .pill,
+  .btn {
+    transition: none;
+  }
+}

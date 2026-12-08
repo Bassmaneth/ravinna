@@ -1,0 +1,127 @@
+/* Light and dark mode for the landing page. Dark is the default. (The sign-in screen is always light.) */
+:root {
+  --l-bg: #0a0c12;
+  --l-text: #fff;
+  --l-muted: #9aa4ba;
+  --l-faint: #7c879f;
+  --l-line: #ffffff22;
+  --l-glass: rgba(20, 24, 36, 0.55);
+  --l-glass-strong: rgba(20, 24, 36, 0.94);
+  --l-glass-line: #ffffff1f;
+  --l-pill-bg: #fff;
+  --l-pill-fg: #0a0c12;
+  --l-ghost-line: #ffffff40;
+  --l-hover: #ffffff14;
+  --l-glow: #0a0c12;
+}
+html[data-theme="light"] {
+  --l-bg: #f4f6fb;
+  --l-text: #0a0c12;
+  --l-muted: #566076;
+  --l-faint: #6b7387;
+  --l-line: #0a0c1224;
+  --l-glass: rgba(255, 255, 255, 0.74);
+  --l-glass-strong: rgba(255, 255, 255, 0.97);
+  --l-glass-line: #0a0c1218;
+  --l-pill-bg: #0a0c12;
+  --l-pill-fg: #fff;
+  --l-ghost-line: #0a0c1240;
+  --l-hover: #0a0c1210;
+  --l-glow: #f4f6fb;
+}
+
+/* Theme button: shows the moon in dark mode and the sun in light mode */
+.tg {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--l-ghost-line);
+  background: var(--l-hover);
+  color: var(--l-text);
+  cursor: pointer;
+}
+.tg svg {
+  width: 18px;
+  height: 18px;
+}
+.tg .tg-sun {
+  display: none;
+}
+html[data-theme="light"] .tg .tg-sun {
+  display: block;
+}
+html[data-theme="light"] .tg .tg-moon {
+  display: none;
+}
+.nr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Landing page */
+body.land {
+  background: var(--l-bg);
+  color: var(--l-text);
+}
+body.land .top {
+  background: var(--l-glass);
+  border-color: var(--l-glass-line);
+}
+body.land .nl {
+  color: var(--l-muted);
+}
+body.land .nl button:hover {
+  color: var(--l-text);
+}
+body.land .pill {
+  background: var(--l-pill-bg);
+  color: var(--l-pill-fg);
+}
+body.land .pill.g {
+  background: transparent;
+  color: var(--l-text);
+  border-color: var(--l-ghost-line);
+}
+body.land .hero h1 {
+  text-shadow: 0 2px 40px var(--l-glow);
+}
+body.land .hero p,
+body.land .tri p {
+  color: var(--l-muted);
+}
+body.land .lt {
+  color: var(--l-text);
+}
+body.land .tri,
+body.land .tri div + div {
+  border-color: var(--l-line);
+}
+body.land .ft {
+  color: var(--l-faint);
+}
+body.land .hb {
+  color: var(--l-text);
+  background: var(--l-hover);
+}
+body.land .hb span {
+  background: var(--l-text);
+}
+body.land .mm {
+  background: var(--l-glass-strong);
+  border-color: var(--l-glass-line);
+}
+body.land .mm button {
+  color: var(--l-text);
+}
+body.land .mm button:hover {
+  background: var(--l-hover);
+}
+body.land .mm .cta {
+  background: var(--l-pill-bg);
+  color: var(--l-pill-fg);
+}
