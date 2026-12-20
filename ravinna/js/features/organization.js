@@ -38,12 +38,18 @@ function org() {
         S.D.flatMap((d) => d.m.map((p) => ({ ...p, dep: d.n }))).find((p) => p.e == S.mail);
       return `
         <h1>Crew</h1>
-        <p class="sub">${S.org}, ${S.D.reduce((s, d) => s + d.m.length, 0)} members, paid monthly in USDC.</p>${(S.acc || []).length ? `
+        <p class="sub">${S.org}, ${S.D.reduce((s, d) => s + d.m.length, 0)} members, paid monthly in USDC.</p>${
+          (S.acc || []).length
+            ? `
         <div class="pn np">
           <b>${S.acc.join(', ')} accepted your invite</b>
           <p style="margin:4px 0;opacity:.7">They’re now on your Crew as Joined.</p><button class="sm" onclick="S.acc=[];draw()">Dismiss</button>
         </div>
-      ` : ''}${mp ? `
+      `
+            : ''
+        }${
+          mp
+            ? `
         <div class="pn np">
           <b>Invite link ready for ${mp.n.split(' ')[0]}</b>
           <p style="margin:6px 0">To: ${mp.e}<br>Subject: ${S.org} invited you to join Ravinna</p>
@@ -53,12 +59,11 @@ function org() {
           </div>
           <button class="sm b" onclick="cpl('https://ravinna.app/invite/${mp.tok}')">${S.cp ? 'Link copied' : 'Copy link'}</button> <button class="sm" onclick="go('auth',{mode:'up',role:'mem',inv:'${mp.e}'})">Demo: open as ${mp.n.split(' ')[0]}</button> <button class="sm" onclick="S.mail=null;draw()">Close</button>
         </div>
-      ` : ''}
+      `
+            : ''
+        }
 ${S.D.map(
-  (
-    d,
-    i,
-  ) => `
+  (d, i) => `
     <div class="dept">
       <span>${d.n}</span><span class="n">${m(d.m.reduce((s, p) => s + p.a, 0))}</span>
     </div>
@@ -71,9 +76,13 @@ ${S.D.map(
         <div class="fm np" style="margin-top:34px">
           <input id="nd" placeholder="New department" aria-label="New department"><button class="sm" onclick="addd()">Create department</button>
         </div>
-        ${S.err ? `
+        ${
+          S.err
+            ? `
   <p class="err">${S.err}</p>
-` : ''}
+`
+            : ''
+        }
       `;
     },
     vault() {
@@ -100,14 +109,22 @@ ${
       <div class="fm">
         <input id="fv" type="number" placeholder="Amount to deposit" aria-label="Deposit amount"><button class="sm b" onclick="dep()">Deposit to vault</button>
       </div>
-      ${S.err ? `
+      ${
+        S.err
+          ? `
   <p class="err">${S.err}</p>
-` : ''}
+`
+          : ''
+      }
       <p class="sub">Tip: deposit before payday, not the same minute, so the timing doesn’t give you away.</p>
     `
-    : `${S.wc ? `
+    : `${
+        S.wc
+          ? `
       <p class="sub">Approve the connection in ${S.wc}…</p>
-    ` : `<button class="sm b" onclick="S.wm=true;draw()">Connect wallet</button>`}
+    `
+          : `<button class="sm b" onclick="S.wm=true;draw()">Connect wallet</button>`
+      }
       <div class="lgs">
         ${WL.map((w) => `<img src="${ICON[w[0]]}" alt="${w[0]}" title="${w[0]}" width="36" height="36">`).join('')}
       </div>
@@ -121,11 +138,19 @@ ${
       if (S.step >= 0)
         return `
           <h1>Sending pay</h1>
-          <p class="sub">This takes a few seconds.</p>${['Moving funds into the private pool', 'Splitting into private payments', 'Scheduling staggered payouts'].map((s, i) => `
+          <p class="sub">This takes a few seconds.</p>${[
+            'Moving funds into the private pool',
+            'Splitting into private payments',
+            'Scheduling staggered payouts',
+          ]
+            .map(
+              (s, i) => `
           <div class="rw">
             <span ${i == S.step ? 'class="ok"' : ''}>${s}</span><span>${i < S.step ? 'Done' : i == S.step ? '…' : ''}</span>
           </div>
-        `).join('')}
+        `,
+            )
+            .join('')}
         `;
       return `
         <h1>Payday</h1>
@@ -136,9 +161,13 @@ ${
             ${m(T)} USDC
           </div>
         </div>
-        ${S.err ? `
+        ${
+          S.err
+            ? `
   <p class="err">${S.err}</p>
-` : ''}
+`
+            : ''
+        }
         <p><button class="sm b" onclick="run()">Approve and pay privately</button></p>
       `;
     },
@@ -146,9 +175,17 @@ ${
       if (S.rc != null) return rcp(S.runs[S.rc]);
       return `
         <h1>Ledger</h1>
-        <p class="sub">Every pay run, with a receipt for your accountant.</p>${S.err ? `
+        <p class="sub">Every pay run, with a receipt for your accountant.</p>${
+          S.err
+            ? `
         <p class="err">${S.err}</p>
-      ` : ''}${S.runs.length ? '<p><button class="sm b" onclick="dll()">Download ledger (CSV)</button></p>' : ''}${S.runs.length ? S.runs.map((r, i) => `
+      `
+            : ''
+        }${S.runs.length ? '<p><button class="sm b" onclick="dll()">Download ledger (CSV)</button></p>' : ''}${
+          S.runs.length
+            ? S.runs
+                .map(
+                  (r, i) => `
         <div class="rw">
           <div>
             <b>${r.id}</b><small>${r.d}, ${r.k} people</small>
@@ -157,9 +194,17 @@ ${
             <span class="n">${m(r.t)} USDC</span> <button class="sm" onclick="S.rc=${i};draw()">Receipt</button>
           </div>
         </div>
-      `).join('') : '<p class="sub">No pay runs yet. Fund the vault and run payday.</p>'}
+      `,
+                )
+                .join('')
+            : '<p class="sub">No pay runs yet. Fund the vault and run payday.</p>'
+        }
 ${S.runs.length ? '<div class="pn np"><b>Members notified</b><p style="margin:4px 0;opacity:.7">Each member got an in-app notification with a link to their receipt. It never includes the amount.</p></div>' : ''}
-        <h1 style="font-size:22px;margin-top:44px">What the public sees</h1>${S.runs.length ? S.runs.map((r) => `
+        <h1 style="font-size:22px;margin-top:44px">What the public sees</h1>${
+          S.runs.length
+            ? S.runs
+                .map(
+                  (r) => `
   <div class="rw">
     <div>
       <b>${r.sig}</b><small>Shielded batch, ${r.k} outputs</small>
@@ -168,18 +213,22 @@ ${S.runs.length ? '<div class="pn np"><b>Members notified</b><p style="margin:4p
       ▮▮▮▮▮▮
     </div>
   </div>
-`).join('') : '<p class="sub">Nothing yet.</p>'}
+`,
+                )
+                .join('')
+            : '<p class="sub">Nothing yet.</p>'
+        }
       `;
     },
   };
   return `
     <div class="dash o">
       ${bar()}${nav(S.pg, [
-    ['crew', 'Crew'],
-    ['vault', 'Vault'],
-    ['pay', 'Payday'],
-    ['ledger', 'Ledger'],
-  ])}
+        ['crew', 'Crew'],
+        ['vault', 'Vault'],
+        ['pay', 'Payday'],
+        ['ledger', 'Ledger'],
+      ])}
       <main class="mn">
         ${ostats()}${P[S.pg]()}
       </main>
@@ -191,35 +240,9 @@ ${S.runs.length ? '<div class="pn np"><b>Members notified</b><p style="margin:4p
 function rcp(r) {
   return `
     <div class="np">
-      <button class="sm" onclick="S.rc=null;draw()">Back to ledger</button> <button class="sm b" onclick="dlo(S.rc)">Download receipt</button> <button class="sm" onclick="print()">Print</button>
+      <button class="sm" onclick="S.rc=null;draw()">Back to ledger</button> <button class="sm b" onclick="dlo(S.rc)">Download image</button> <button class="sm" onclick="dlo(S.rc,'pdf')">Download PDF</button> <button class="sm" onclick="print()">Print</button>
     </div>
-    <div class="rc">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        ${logo('#0A0C12', 34)}<b class="d">Pay run receipt</b>
-      </div>
-      <p style="color:#667089">Confidential, organization copy</p>
-      <div class="rw">
-        <span>Organization</span><b>${S.org}</b>
-      </div>
-      <div class="rw">
-        <span>Batch reference</span><b>${r.id}</b>
-      </div>
-      <div class="rw">
-        <span>Date</span><b>${r.d}</b>
-      </div>
-      <div class="rw">
-        <span>Funded from</span><b>Private payroll vault (devnet)</b>
-      </div>
-      <h3 style="margin:26px 0 6px;font-size:16px">Payments</h3>${r.L.map((p) => `
-  <div class="rw">
-    <span>${p.n}, ${p.r}</span><b class="n">${m(p.a)} USDC</b>
-  </div>
-`).join('')}
-      <div class="rw">
-        <b>Total</b><b class="n">${m(r.t)} USDC</b>
-      </div>
-      <p style="color:#667089;font-size:14px;margin-top:22px">Status: paid. Network signature ${r.sig}. Amounts on this receipt are not visible on the public chain.</p>
-    </div>
+    ${rcHtml(rcOrg(r))}
   `;
 }
 

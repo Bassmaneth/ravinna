@@ -11,7 +11,10 @@ const go = (v, x = {}) => {
 function draw() {
   document.body.className = { mem: 'mem', home: 'land', auth: 'authp' }[S.v] || '';
   A.innerHTML = { home, auth, org, mem }[S.v]();
-  if (S.v == 'home') wave();
+  if (S.v == 'home') {
+    wave();
+    footerMark();
+  }
 }
 
 const nav = (k, l) =>

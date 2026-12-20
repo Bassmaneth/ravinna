@@ -46,9 +46,27 @@ function home() {
         </div>
       </div>
     </section>
-    <div class="ft">
-      Ravinna, a Solana devnet prototype. Privacy layer: Cloak.
-    </div>
+    <footer class="ftr">
+      <div class="fin">
+        <div class="fb">
+          <button class="lg" onclick="scrollTo({top:0,behavior:'smooth'})">${logo('currentColor')}Ravinna</button>
+          <p>Pay your global team in USDC. Amounts stay hidden from the public chain.</p>
+        </div>
+        <div class="fl">
+          <h4>Product</h4>
+          <button onclick="$('#how').scrollIntoView({behavior:'smooth'})">How it works</button>
+          <button onclick="go('auth',{mode:'up',role:'mem'})">For members</button>
+        </div>
+        <div class="fl">
+          <h4>Get started</h4>
+          <button onclick="go('auth',{mode:'up',role:'org'})">Create an organization</button>
+          <button onclick="go('auth',{mode:'up',role:'mem'})">Join as a member</button>
+          <button onclick="go('auth',{mode:'in'})">Sign in</button>
+        </div>
+      </div>
+      <div class="fmk" id="fm" role="img" aria-label="Ravinna"></div>
+      <div class="fbar">Ravinna is a Solana devnet prototype. Privacy layer: Cloak. © 2026 Ravinna.</div>
+    </footer>
   `;
 }
 
@@ -110,4 +128,86 @@ function wave() {
 function cm() {
   $('#mm').classList.remove('open');
   $('.hb').setAttribute('aria-expanded', 'false');
+}
+
+/* Footer wordmark: RAVINNA scrambles into privacy inscriptions and resolves back to the letters. */
+function footerMark() {
+  const el = $('#fm');
+  if (!el) return;
+  const STATES = ['RAVINNA', 'PRIVATE', '●●●●●●●'],
+    HOLD = [3400, 1500, 1200],
+    GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$*',
+    LS = -0.04,
+    still = matchMedia('(prefers-reduced-motion:reduce)').matches,
+    m = document.createElement('canvas').getContext('2d');
+  el.innerHTML = '<span class="fc"></span>'.repeat(7);
+  const cells = [...el.children];
+  let cur = 0,
+    busy = false,
+    timer = 0;
+  const em = (c) => {
+    m.font = '800 100px Manrope';
+    return m.measureText(c).width / 100 + LS;
+  };
+  const size = () => {
+    const k = [...STATES[0]].reduce((a, c) => a + em(c), 0);
+    el.style.fontSize = Math.min(el.clientWidth / k, 130) + 'px';
+  };
+  const put = (i, c) => {
+    cells[i].textContent = c;
+    cells[i].style.width = em(c) + 'em';
+  };
+  STATES[0].split('').forEach((c, i) => put(i, c));
+  document.fonts.load('800 100px Manrope').then(() => {
+    size();
+    STATES[0].split('').forEach((c, i) => put(i, c));
+  });
+  window.addEventListener('resize', size);
+  function morph(to) {
+    busy = true;
+    const t0 = performance.now(),
+      tgt = STATES[to];
+    const tick = setInterval(() => {
+      if (!document.body.contains(el)) return clearInterval(tick);
+      const t = performance.now() - t0;
+      let done = 0;
+      cells.forEach((c, i) => {
+        const settle = 520 + i * 70;
+        if (t >= settle) {
+          if (c.dataset.s !== '1') {
+            put(i, tgt[i]);
+            c.dataset.s = '1';
+            c.classList.remove('sc');
+          }
+          done++;
+        } else {
+          c.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+          c.style.width = em(tgt[i]) + 'em';
+          c.classList.add('sc');
+          c.dataset.s = '';
+        }
+      });
+      if (done == 7) {
+        clearInterval(tick);
+        cur = to;
+        busy = false;
+        schedule();
+      }
+    }, 55);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (document.body.contains(el)) morph((cur + 1) % STATES.length);
+    }, HOLD[cur]);
+  }
+  if (!still) {
+    schedule();
+    el.addEventListener('pointerenter', () => {
+      if (!busy) {
+        clearTimeout(timer);
+        morph((cur + 1) % STATES.length);
+      }
+    });
+  }
 }

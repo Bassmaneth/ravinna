@@ -14,7 +14,7 @@
   --l-hover: #ffffff14;
   --l-glow: #0a0c12;
 }
-html[data-theme="light"] {
+html[data-theme='light'] {
   --l-bg: #f4f6fb;
   --l-text: #0a0c12;
   --l-muted: #566076;
@@ -51,10 +51,10 @@ html[data-theme="light"] {
 .tg .tg-sun {
   display: none;
 }
-html[data-theme="light"] .tg .tg-sun {
+html[data-theme='light'] .tg .tg-sun {
   display: block;
 }
-html[data-theme="light"] .tg .tg-moon {
+html[data-theme='light'] .tg .tg-moon {
   display: none;
 }
 .nr {
@@ -100,9 +100,6 @@ body.land .lt {
 body.land .tri,
 body.land .tri div + div {
   border-color: var(--l-line);
-}
-body.land .ft {
-  color: var(--l-faint);
 }
 body.land .hb {
   color: var(--l-text);

@@ -328,3 +328,138 @@
     padding: 20px;
   }
 }
+
+/* Receipt: bank-app style, centered amount, status, rows */
+.rc.kd {
+  max-width: 540px;
+  margin: 20px auto 0;
+  padding: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 #0a0c1210,
+    0 18px 50px -24px #0a0c1255;
+}
+.kd .kh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 30px 24px;
+  background: #0a0c12;
+  color: #fff;
+  border-bottom: 4px solid #0a84ff;
+}
+.kd .kh span {
+  font:
+    800 22px Manrope,
+    sans-serif;
+}
+.kd .kh em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 600;
+  color: #9aa4ba;
+}
+.kd .kb {
+  padding: 8px 30px 6px;
+}
+.kd .ka {
+  text-align: center;
+  padding: 26px 0 24px;
+}
+.kd .ka small {
+  display: block;
+  color: #667089;
+  font-size: 15px;
+}
+.kd .ka b {
+  display: block;
+  margin: 6px 0 14px;
+  font:
+    800 clamp(40px, 9vw, 56px) / 1.05 Manrope,
+    sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.kd .ka b i {
+  font-style: normal;
+  font-size: 0.42em;
+  color: #667089;
+  letter-spacing: 0;
+}
+.kd .ks {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 99px;
+  background: #e4f6ee;
+  color: #19b37e;
+  font-weight: 700;
+}
+.kd .ks svg {
+  width: 18px;
+  height: 18px;
+}
+.kd .ka p {
+  margin: 14px 0 0;
+  color: #667089;
+}
+.kd .kt {
+  position: relative;
+  margin: 0 -30px 6px;
+  border-top: 2px dashed #d5d9e3;
+}
+.kd .kt:before,
+.kd .kt:after {
+  content: '';
+  position: absolute;
+  top: -17px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--paper, #f4f6fb);
+}
+.kd .kt:before {
+  left: -16px;
+}
+.kd .kt:after {
+  right: -16px;
+}
+.kd .rw span {
+  color: #667089;
+}
+.kd .rw b {
+  text-align: right;
+}
+.kd h3 {
+  margin: 22px 0 2px;
+  font-size: 17px;
+}
+.kd .kto {
+  border-bottom: 0;
+  font-size: 18px;
+}
+.kd .kn {
+  margin: 18px 0 4px;
+  color: #667089;
+  font-size: 14px;
+}
+.kd .kc {
+  margin: 0 0 22px;
+  color: #7c879f;
+  font-size: 14px;
+  font-weight: 600;
+}
+.kd .kf {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 20px;
+  background: #f4f6fb;
+  text-align: center;
+}
+.kd .kf span {
+  color: #667089;
+  font-size: 14px;
+}

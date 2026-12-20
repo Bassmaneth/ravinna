@@ -1,0 +1,244 @@
+/* Sign-up and sign-in screen. */
+
+.auth {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.au {
+  width: 100%;
+  max-width: 420px;
+}
+
+.au h1 {
+  font-size: 28px;
+  margin: 24px 0 6px;
+}
+
+.au .m {
+  color: #667089;
+  margin: 0 0 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #0a0c1220;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 0;
+  color: #667089;
+  margin-bottom: -1px;
+}
+
+.tabs .on {
+  color: var(--ink);
+  border-color: var(--deep);
+}
+
+.hint {
+  min-height: 20px;
+  font-size: 13px;
+  margin-top: 4px;
+  color: #667089;
+}
+
+.hint.ok2 {
+  color: var(--ok);
+}
+
+.hint.bad {
+  color: var(--bad);
+}
+
+@media (max-width: 600px) {
+  .au h1 {
+    font-size: 24px;
+  }
+}
+
+/* The login screen is always light, whatever the landing page theme is */
+body.authp {
+  background: var(--paper);
+}
+
+/* Back arrow to the home page */
+.auth {
+  position: relative;
+}
+.bk {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  left: 20px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #0a0c1224;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.bk svg {
+  width: 20px;
+  height: 20px;
+}
+.bk:hover {
+  background: #0a0c1210;
+  transform: translateX(-2px);
+}
+.bk:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Password field with a show/hide eye */
+.pw {
+  position: relative;
+}
+.pw input {
+  padding-right: 40px;
+}
+.eye {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #667089;
+  cursor: pointer;
+}
+.eye:hover {
+  color: var(--ink);
+}
+.eye svg {
+  width: 20px;
+  height: 20px;
+}
+.eye .eye-off,
+.eye.on .eye-open {
+  display: none;
+}
+.eye.on .eye-off {
+  display: block;
+}
+
+/* Terms and Conditions */
+.tc {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 20px 0 2px;
+  color: #667089;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.au .tc input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #0040e0;
+}
+.tl {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0040e0;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tm {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 12, 18, 0.55);
+  backdrop-filter: blur(4px);
+}
+.tp {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: min(82vh, 680px);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink, #0a0c12);
+  box-shadow: 0 30px 80px -20px rgba(10, 12, 18, 0.5);
+}
+.th {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px 14px;
+  border-bottom: 1px solid #0a0c1214;
+}
+.th h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.tx {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #0a0c1208;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tx:hover {
+  background: #0a0c1214;
+}
+.tb {
+  overflow-y: auto;
+  padding: 6px 26px 18px;
+}
+.tb h3 {
+  margin: 20px 0 4px;
+  font-size: 16px;
+}
+.tb p {
+  margin: 0;
+  color: #4a5368;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.tb .tu {
+  margin-top: 14px;
+  color: #7c879f;
+  font-size: 13px;
+}
+.tf {
+  padding: 14px 26px 22px;
+  border-top: 1px solid #0a0c1214;
+}
